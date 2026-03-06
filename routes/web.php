@@ -7,6 +7,7 @@ use App\Http\Controllers\NotificationController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\TrackingController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -25,6 +26,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/tracking/manage', [TrackingController::class, 'index'])->name('tracking.manage');
+    Route::post('/tracking/manage', [TrackingController::class, 'store'])->name('tracking.store');
+    Route::put('/tracking/manage/{tracking}', [TrackingController::class, 'update'])->name('tracking.update');
+    Route::delete('/tracking/manage/{tracking}', [TrackingController::class, 'destroy'])->name('tracking.destroy');
+    Route::get('/tracking/track', [TrackingController::class, 'trackPage'])->name('tracking.track.page');
+    Route::get('/tracking/track/search', [TrackingController::class, 'trackSearch'])->name('tracking.track.search');
 
     // Notification routes
     Route::prefix('notifications')->name('notifications.')->group(function () {
