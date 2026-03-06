@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import TrackingLayout from '@/Layouts/TrackingLayout.vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 
 interface Props {
     summary: {
@@ -114,25 +114,29 @@ const quickActions = [
         name: 'New Shipment',
         icon: 'M12 4v16m8-8H4',
         color: 'from-blue-500 to-blue-600',
-        description: 'Create a new shipment'
+        description: 'Create a new shipment',
+        href: '/tracking/manage'
     },
     {
         name: 'Track Package',
         icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
         color: 'from-green-500 to-green-600',
-        description: 'Search and track packages'
+        description: 'Search and track packages',
+        href: '/tracking/track'
     },
     {
         name: 'Generate Report',
         icon: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
         color: 'from-purple-500 to-purple-600',
-        description: 'Export analytics reports'
+        description: 'Export analytics reports',
+        href: '#'
     },
     {
         name: 'Manage Fleet',
         icon: 'M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z',
         color: 'from-orange-500 to-orange-600',
-        description: 'Monitor fleet status'
+        description: 'Monitor fleet status',
+        href: '#'
     }
 ];
 
@@ -306,65 +310,70 @@ const getActivityIcon = (type: string) => {
                         </div>
                     </div>
                 </div>
+            </div>
 
                 <!-- Quick Actions & Activity Feed -->
-                <div class="space-y-6">
-                    <!-- Quick Actions -->
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
-                        <div class="p-6 border-b border-gray-100 dark:border-gray-700">
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Quick Actions</h3>
-                        </div>
-                        <div class="p-6">
-                            <div class="grid grid-cols-2 gap-4">
-                                <button
-                                    v-for="action in quickActions"
-                                    :key="action.name"
-                                    class="group p-4 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-gradient-to-r hover:text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                                    :class="`hover:${action.color}`"
-                                >
-                                    <div class="flex flex-col items-center text-center space-y-2">
-                                        <div class="w-10 h-10 bg-white dark:bg-gray-600 rounded-lg flex items-center justify-center group-hover:bg-white group-hover:bg-opacity-20 transition-colors duration-300">
-                                            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="action.icon"></path>
-                                            </svg>
+                    <div class="space-y-6">
+                        <!-- Quick Actions -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                            <div class="p-6 border-b border-gray-100 dark:border-gray-700">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Quick Actions</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <Link
+                                        v-for="action in quickActions"
+                                        :key="action.name"
+                                        :href="action.href"
+                                        class="group p-4 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-gradient-to-r hover:text-white transition-all duration-300 hover:scale-105 hover:shadow-lg block"
+                                        :class="`hover:${action.color}`"
+                                    >
+                                        <div class="flex flex-col items-center text-center space-y-2">
+                                            <div class="w-10 h-10 bg-white dark:bg-gray-600 rounded-lg flex items-center justify-center group-hover:bg-white group-hover:bg-opacity-20 transition-colors duration-300">
+                                                <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="action.icon"></path>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-white">
+                                                    {{ action.name }}
+                                                </p>
+                                                <p class="text-xs opacity-75 text-gray-500 dark:text-gray-400 group-hover:text-white">
+                                                    {{ action.description }}
+                                                </p>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <p class="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-white">{{ action.name }}</p>
-                                            <p class="text-xs opacity-75 text-gray-500 dark:text-gray-400 group-hover:text-white">{{ action.description }}</p>
-                                        </div>
-                                    </div>
-                                </button>
+                                    </Link>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Recent Activity -->
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
-                        <div class="p-6 border-b border-gray-100 dark:border-gray-700">
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Recent Activity</h3>
-                        </div>
-                        <div class="p-6">
-                            <div class="space-y-4">
-                                <div
-                                    v-for="(activity, index) in recentActivities"
-                                    :key="index"
-                                    class="flex items-start space-x-3"
-                                >
-                                    <div class="w-8 h-8 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="getActivityIcon(activity.type)"></path>
-                                        </svg>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-sm font-medium text-gray-900 dark:text-white">{{ activity.action }}</p>
-                                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ activity.time }}</p>
+                        <!-- Recent Activity -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+                            <div class="p-6 border-b border-gray-100 dark:border-gray-700">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Recent Activity</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="space-y-4">
+                                    <div
+                                        v-for="(activity, index) in recentActivities"
+                                        :key="index"
+                                        class="flex items-start space-x-3"
+                                    >
+                                        <div class="w-8 h-8 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="getActivityIcon(activity.type)"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ activity.action }}</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ activity.time }}</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
             <!-- Performance Chart Placeholder -->
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">

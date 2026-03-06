@@ -82,5 +82,26 @@
         "updatedBy": null,
         "created_at": "2022-10-26 20:37:30",
         "updated_at": "2022-10-26 20:38:09"
+    },
+    {
+        "id": 5,
+        "uuid": null,
+        "branch_id": 1,
+        "name": "Renaniel",
+        "email": "Renaniel.pardo@safexpress.com.ph",
+        "emailVerifiedAt": "2022-10-26 20:37:30",
+        "userType": "admin",
+        "member_role": 9,
+        "firstName": "Renaniel",
+        "lastName": "Pardo",
+        "google_id": null,
+        "photo": null,
+        "language": "EN",
+        "status": "A",
+        "sitehead_user_id": 1,
+        "createdBy": null,
+        "updatedBy": null,
+        "created_at": "2022-10-26 20:37:30",
+        "updated_at": "2022-10-26 20:38:09"
     }
 ]
